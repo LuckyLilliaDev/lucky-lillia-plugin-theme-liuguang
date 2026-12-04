@@ -1,5 +1,5 @@
 export const STORAGE_KEY = 'llbot-theme-liuguang-v1'
-export const DEFAULTS = Object.freeze({ motion: true, tilt: true, reflection: true, opaque: false })
+export const DEFAULTS = Object.freeze({ motion: true, tilt: false, reflection: true, opaque: false })
 
 /** Accept only known booleans; old/corrupt storage never becomes arbitrary CSS. */
 export function normalize(input) {

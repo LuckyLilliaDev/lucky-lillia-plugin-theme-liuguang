@@ -21,7 +21,8 @@ test('old, corrupt and untrusted values fall back without injecting CSS', () => 
     assert.deepEqual(prefs.getSnapshot(), DEFAULTS)
     prefs.dispose()
   }
-  assert.deepEqual(normalize({ motion: false, reflection: 1, opaque: true, unwanted: true }), { motion: false, tilt: true, reflection: true, opaque: true })
+  assert.equal(DEFAULTS.tilt, false)
+  assert.deepEqual(normalize({ motion: false, reflection: 1, opaque: true, unwanted: true }), { motion: false, tilt: false, reflection: true, opaque: true })
 })
 
 test('settings survive reload and snapshots remain stable until changed', () => {
@@ -30,14 +31,14 @@ test('settings survive reload and snapshots remain stable until changed', () => 
   const initial = prefs.getSnapshot()
   let updates = 0
   prefs.subscribe(() => updates++)
-  prefs.set({ motion: true })
+  prefs.set({ motion: true, tilt: false })
   assert.equal(prefs.getSnapshot(), initial)
   assert.equal(updates, 0)
-  prefs.set({ motion: false, tilt: false, opaque: true })
+  prefs.set({ motion: false, tilt: true, opaque: true })
   assert.equal(updates, 1)
   assert.notEqual(prefs.getSnapshot(), initial)
   const second = createPreferences(env.storage, env.events)
-  assert.deepEqual(second.getSnapshot(), { motion: false, tilt: false, reflection: true, opaque: true })
+  assert.deepEqual(second.getSnapshot(), { motion: false, tilt: true, reflection: true, opaque: true })
   second.reset()
   assert.deepEqual(second.getSnapshot(), DEFAULTS)
   prefs.dispose()
