@@ -1,13 +1,17 @@
-.lg-inline { display: grid; gap: 4px; margin-top: 4px; }
-.lg-option { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
-.lg-option-title { margin: 0 0 5px; font-size: 13px; font-weight: 500; color: var(--text-primary); }
-.lg-option-copy { margin: 0; font-size: 12px; line-height: 1.7; color: var(--text-muted); }
+.lg-inline { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 4px; min-width: 0; }
+.lg-option { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--hairline); min-width: 0; }
+.lg-option > div { flex: 1; min-width: 0; }
+.lg-option-title { margin: 0 0 5px; font-size: 13px; font-weight: 500; color: var(--text-primary); overflow-wrap: anywhere; }
+.lg-option-copy { margin: 0; font-size: 12px; line-height: 1.7; color: var(--text-muted); overflow-wrap: anywhere; }
 .lg-switch { position: relative; flex: 0 0 42px; width: 42px; height: 25px; padding: 3px; border: 1px solid var(--hairline); border-radius: 99px; background: var(--fill-input); cursor: pointer; }
 .lg-switch::after { content: ''; display: block; width: 17px; height: 17px; border-radius: 50%; background: var(--text-muted); transform: translateX(0); transition: transform .22s, background .22s; }
 .lg-switch[aria-checked=true] { background: linear-gradient(110deg, #477c94, #6978aa); border-color: transparent; }
 .lg-switch[aria-checked=true]::after { background: #fff; transform: translateX(16px); }
-.lg-reset { justify-self: start; margin: 6px 0 0; padding: 5px 0; border: 0; background: transparent; color: var(--text-muted); font-size: 12px; cursor: pointer; }
+.lg-reset { justify-self: start; display: inline-flex; align-items: center; min-height: 36px; margin: 6px 0 0; padding: 6px 0; border: 0; background: transparent; color: var(--text-muted); font-size: 12px; text-align: left; cursor: pointer; }
 .lg-reset:hover { color: var(--accent); }
+@media (max-width: 640px) {
+  .lg-option { gap: 12px; padding: 10px 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .lg-switch::after { transition: none; }
 }

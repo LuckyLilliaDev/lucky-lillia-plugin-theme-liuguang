@@ -282,11 +282,12 @@ export function mountThemeScene(key, preferences) {
   }
   const discover = () => {
     let changed = false
-    for (const [element, lens] of sheets) if (!element.isConnected) {
+    const narrow = innerWidth < 768
+    for (const [element, lens] of sheets) if (!element.isConnected || (narrow && element.closest('.sidebar-drawer'))) {
       lens.remove(); element.classList.remove('lg-refracted'); sheets.delete(element)
     }
     for (const element of document.querySelectorAll('.card, .glass-regular')) {
-      if (sheets.has(element) || element.parentElement?.closest('.card, .glass-regular, .bg-popup') || element.closest('[role=dialog]')) continue
+      if (sheets.has(element) || element.parentElement?.closest('.card, .glass-regular, .bg-popup') || element.closest('[role=dialog]') || (narrow && element.closest('.sidebar-drawer'))) continue
       if (sheets.size >= 24) break
       const lens = document.createElement('canvas')
       lens.className = 'lg-optics'
